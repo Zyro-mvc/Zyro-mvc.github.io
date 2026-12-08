@@ -718,9 +718,8 @@
 
         .contact-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            align-items: start;
+            grid-template-columns: 1fr;
+            max-width: 640px;
         }
         .contact-h {
             font-family: 'Instrument Serif', serif;
@@ -1113,34 +1112,6 @@
                     </a>
                 </div>
             </div>
-
-            <form class="form reveal" onsubmit="handleSubmit(event)">
-                <div class="field">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" placeholder="Your Name" required>
-                </div>
-                <div class="field">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="you@example.com" required>
-                </div>
-                <div class="field">
-                    <label for="type">Project Type</label>
-                    <select id="type">
-                        <option value="">What are you looking for?</option>
-                        <option>Graphic Design</option>
-                        <option>Front-End Development</option>
-                        <option>UI/UX Design</option>
-                        <option>Brand Identity</option>
-                        <option>Full Project (Design + Code)</option>
-                        <option>Something else</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="message">Message</label>
-                    <textarea id="message" placeholder="Tell me about your project, timeline, and budget..."></textarea>
-                </div>
-                <button type="submit" class="btn-send">Send message →</button>
-            </form>
         </div>
     </section>
 
@@ -1217,14 +1188,6 @@
 
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-    // ── Form ──
-    function handleSubmit(e) {
-        e.preventDefault();
-        const btn = e.target.querySelector('.btn-send');
-        btn.textContent = 'Sent ✓';
-        btn.style.background = '#3a6a3a';
-        btn.disabled = true;
-    }
 
     // ══════════════════════════════
     // PROJECT DATA
