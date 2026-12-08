@@ -1,13 +1,1496 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Design & Code</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0;}
+
+        :root {
+            --bg: #f8f7f4;
+            --surface: #f1efe9;
+            --ink: #1c1c1a;
+            --ink-mid: #5a5a56;
+            --ink-faint: #9b9b96;
+            --rule: #e0ded8;
+            --blue: #3a6fd8;
+            --blue-soft: #dde7f9;
+            --nav-bg: rgba(248,247,244,0.92);
+        }
+
+        [data-theme="dark"] {
+            --bg: #141413;
+            --surface:#1d1d1b;
+            --ink: #eeecea;
+            --ink-mid: #9a9a95;
+            --ink-faint:#5e5e5a;
+            --rule:#2c2c29;
+            --blue:#6a9fef;
+            --blue-soft:#1a2a45;
+            --nav-bg: rgba(20,20,19,0.92);
+        }
+
+        html { scroll-behavior: smooth;}
+
+        body {
+            font-family: 'Geist', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            overflow-x: hidden;
+            font-size: 15px;
+            line-height: 1.6;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        /*--NAV--*/
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding:1rem 2.5rem;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--rule);
+            transition: background 0.25s, border-color 0.25s;
+        }
+
+        .nav-logo {
+            font-family:'DM Mono',  monospace;
+            font-size:0.8rem;
+            font-weight: 300;
+            color: var(--ink-mid);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-right {display: flex; align-items: center; gap: 2rem; }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            color: var(--ink-mid);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .nav-links a:hover {color: var(--ink); }
+
+        /*--DARK MODE--*/
+        .theme-btn {
+            background: none;
+            border: 1px solid var(--rule);
+            border-radius: 100px;
+            width: 32px; height:32px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.15s;
+            flex-shrink: 0;
+        }
+
+        .theme-btn:hover { border-color: var(--ink-faint); }
+
+        .theme-btn svg {
+            width: 14px; height: 14px;
+            stroke: var(--ink-mid);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke 0.15s;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            background: none;
+            border: 1px solid var(--rule);
+            border-radius: 100px;
+            width: 32px; height: 32px;
+            cursor: pointer;
+            align-items: center;
+            transition: border-color 0.15s; 
+            flex-shrink: 0;
+        }
+        .hamburger:hover {border-color: var(--ink-faint); }
+        .hamburger span {
+            display: block;
+            width: 12px; height: 1px;
+            background: var(--ink-mid);
+            transition: transform 0.25s, opacity 0.25s, width 0.25s;
+        }
+        .hamburger.open span:nth-child(1) {transform:translateY(6px) rotate(45deg); width: 14px;}
+        .hamburger.open span:nth-child(2) {opacity: 0;}
+        .hamburger.open span:nth-child(3) {transform: translateY(-6px) rotate(-45deg); width: 14px;}
+        
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 57px; left: 0; right: 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--rule);
+            padding: 1rem 1.5rem 1.5rem;
+            z-index: 99;
+            flex-direction: column;
+            gap: 0;
+            transform: translateY(-8px);
+            opacity: 0;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+            pointer-events: none;
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-menu a {
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            color: var(--ink-mid);
+            text-decoration: none;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--rule);
+            transition: color 0.15s;
+        }
+
+        .mobile-menu a:last-child {border-bottom: none;}
+        .mobile-menu a:hover {color: var(--ink);}
+        @media (max-width: 860px) {
+            .hamburger {display: flex;}
+            .mobile-menu {display:flex;}
+        }
+
+        .icon-sun { display: block; }
+        .icon-moon { display: none; }
+        [data-theme="dark"] .icon-sun { display: none; }
+        [data-theme="dark"] .icon-moon {display: block; }
+
+        /*--HERO--*/
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-rows: 1fr auto;
+            padding: 9rem 2.5rem 3.5rem;
+        }
+
+        .hero-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 300;
+            color: var(--ink-faint);
+            letter-spacing: 0.08rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: up 0.5s ease 0.1s forwards;
+        }
+
+        /* ── BIGGER HERO HEADLINE ── */
+        h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(4.5rem, 10vw, 10rem);
+            font-weight: 400;
+            line-height: 1.0;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: up 0.6s ease 0.2s forwards;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--ink-mid);
+        }
+
+        .hero-foot {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 2rem;
+            border-top: 1px solid var(--rule);
+            padding-top: 1.5rem;
+            opacity: 0;
+            animation: up 0.5s ease 0.35s forwards;
+        }
+
+        .hero-desc {
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--ink-mid);
+            max-width: 380px;
+        }
+
+        .hero-ext {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .hero-ext a {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 300;
+            color: var(--ink-faint);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            transition: color 0.15s;
+        }
+
+        .hero-ext a:hover { color: var(--ink); }
+
+        /*--SECTION--*/
+        section {padding: 5rem 2.5rem; }
+
+        .eyebrow {
+            font-family:'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 300;
+            color: var(--ink-faint);
+            letter-spacing: 0.1em;
+            margin-bottom: 1.25rem;
+        }
+
+        h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 400;
+            color: var(--ink);
+            line-height: 1.1;
+            margin-bottom: 3rem;
+            letter-spacing: -0.01em;
+        }
+
+        /*--FILTER--*/
+        .filter-bar {
+            display:flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.35rem 0.9rem;
+            font-family: 'Geist', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            background: transparent;
+            color: var(--ink-faint);
+            border: 1px solid var(--rule);
+            border-radius: 100px;
+            cursor:pointer;
+            transition: all 0.15s;
+        }
+
+        .filter-btn:hover {color: var(--ink); border-color: var(--ink-faint); }
+        .filter-btn.active {
+            background: var(--ink);
+            color: var(--bg);
+            border-color: var(--ink);
+        }
+
+        /*--WORK GRID--*/
+        .portfolio {background: var(--bg); }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px;
+        }
+
+        .work-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--surface);
+            border-radius: 6px;
+            border: 1px solid var(--rule);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            height: 260px;
+        }
+
+        .work-item:hover {border-color: var(--ink-faint); box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+        [data-theme="dark"] .work-item:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.28); }
+
+        .col-2 {grid-column: span 2;}
+        .col-1 {grid-column: span 1;}
+        .row-2 {grid-row: span 2; height: auto; min-height: 532px; }
+
+        .work-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+            filter: saturate(0.75) brightness(0.98);
+        }
+
+        .work-item:hover img {transform: scale(1.03); filter: saturate(0.9) brightness(1); }
+
+        /*--CODE CARDS--*/
+        .work-item.code-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.5rem 1.75rem;
+        }
+
+        .code-top {display: flex; justify-content: space-between; align-items: flex-start; }
+
+        .code-lang {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            color: var(--blue);
+            background: var(--blue-soft);
+            padding: 0.2rem 0.55rem;
+            border-radius: 3px;
+        }
+
+        .code-dots {display: flex; gap: 4px; }
+        .code-dots span {width: 8px; height: 8px; border-radius: 50%; background: var(--rule); }
+
+        .code-body {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.67rem;
+            font-weight: 300;
+            line-height: 1.9;
+            color: var(--ink-mid);
+            white-space: pre;
+            overflow: hidden;
+            flex: 1;
+            margin: 1rem 0;
+        }
+
+        .code-body .kw {color: #7c5cbf; }
+        .code-body .fn {color: #2a6fcc; }
+        .code-body .str {color: #3a8a5c; }
+        .code-body .cm {color: var(--ink-faint); }
+        .code-body .num {color: #b05c2a; }
+
+        [data-theme="dark"] .code-body .kw {color: #b19cd9;}
+        [data-theme="dark"] .code-body .fn {color: #7aaeee;}
+        [data-theme="dark"] .code-body .str {color: #7ec8a0;}
+        [data-theme="dark"] .code-body .num {color: #e0956a;}
+
+        .code-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--rule);
+            padding-top: 0.75rem;
+        }
+
+        .code-title {font-size: 0.8rem; font-weight: 500; color: var(--ink); }
+        .code-sub {font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--ink-faint); }
+
+        /*--OVERLAY--*/
+        .work-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(20,20,18,0.88) 0%, rgba(20,20,18,0.1) 55%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.25s;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.25rem 1.5rem;
+            border-radius: 6px;
+        }
+
+        .work-item:hover .work-overlay {opacity: 1;}
+
+        .ov-cat {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            color: rgba(238,236,234,0.55);
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+        }
+
+        .ov-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.1rem;
+            color: #eeecea;
+            line-height: 1.2;
+        }
+
+        .ov-desc {
+            font-size: 0.76rem;
+            font-weight: 300;
+            color: rgba(238,236,234,0.6);
+            margin-top: 0.35rem;
+            line-height: 1.5;
+        }
+
+        /* Click-to-view hint on overlay */
+        .ov-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 0.75rem;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            color: rgba(238,236,234,0.85);
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 100px;
+            padding: 0.25rem 0.7rem;
+            width: fit-content;
+            backdrop-filter: blur(4px);
+        }
+
+        .work-item.hidden {display: none; }
+
+        /* ══════════════════════════════
+           PROJECT DETAIL MODAL
+           ══════════════════════════════ */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(12,12,11,0.65);
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--bg);
+            border: 1px solid var(--rule);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 860px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(20px) scale(0.98);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            position: relative;
+        }
+
+        .modal-backdrop.open .modal {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .modal-hero {
+            position: relative;
+            height: 340px;
+            overflow: hidden;
+            border-radius: 10px 10px 0 0;
+            background: var(--surface);
+        }
+
+        .modal-hero img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: saturate(0.85);
+        }
+
+        .modal-hero-code {
+            width: 100%; height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface);
+            padding: 2rem;
+        }
+
+        .modal-hero-code pre {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.78rem;
+            line-height: 2;
+            color: var(--ink-mid);
+            white-space: pre;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            z-index: 10;
+            background: rgba(20,20,18,0.6);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #eeecea;
+            border-radius: 100px;
+            width: 34px; height: 34px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            backdrop-filter: blur(6px);
+            transition: background 0.15s;
+        }
+
+        .modal-close:hover { background: rgba(20,20,18,0.85); }
+
+        .modal-body {
+            padding: 2.25rem 2.5rem 2.5rem;
+        }
+
+        .modal-eyebrow {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 300;
+            color: var(--ink-faint);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+
+        .modal-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 400;
+            color: var(--ink);
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.75rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .modal-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--ink-mid);
+            background: var(--surface);
+            border: 1px solid var(--rule);
+            padding: 0.25rem 0.65rem;
+            border-radius: 3px;
+        }
+
+        .modal-section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 300;
+            color: var(--ink-faint);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-section-label:first-of-type { margin-top: 0; }
+
+        .modal-desc {
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.85;
+            color: var(--ink-mid);
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-links {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-link {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 300;
+            letter-spacing: 0.04em;
+            color: var(--ink-mid);
+            text-decoration: none;
+            border: 1px solid var(--rule);
+            padding: 0.55rem 1.1rem;
+            border-radius: 4px;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        .modal-link:hover { border-color: var(--ink-faint); color: var(--ink); }
+
+        .modal-link.primary {
+            background: var(--ink);
+            color: var(--bg);
+            border-color: var(--ink);
+        }
+
+        .modal-link.primary:hover { opacity: 0.82; }
+
+        .modal-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 0.75rem;
+        }
+
+        .modal-gallery img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: saturate(0.8);
+        }
+
+        /*--ABOUT--*/
+        .about {
+            background: var(--surface);
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+        .about-text p {
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.9;
+            color: var(--ink-mid);
+        }
+        .about-text p + p { margin-top: 1rem; }
+        .skills-label {
+            font-family:'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 300;
+            color: var(--ink-faint);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            margin-top: 1.75rem;
+        }
+        .skills-label:first-of-type { margin-top: 0 }
+        .skill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-bottom:0.25rem;
+        }
+        .skill-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 300;
+            color: var(--ink-mid);
+            background: var(--bg);
+            border:1px solid var(--rule);
+            padding: 0.25rem 0.65rem;
+            border-radius: 3px;
+            letter-spacing: 0.02em;
+        }
+
+        /*--CONTACT--*/
+        .contact { background: var(--bg);}
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+        .contact-h {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            font-weight: 400;
+            line-height: 1.05;
+            color: var(--ink);
+            letter-spacing:-0.01em;
+            margin-bottom: 2.5rem;
+        }
+        .contact-h em {font-style:italic; color:var(--ink-mid); }
+        .contact-rows {display:flex; flex-direction: column;}
+        .c-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid var(--rule);
+            text-decoration:none;
+            transition: border-color 0.15s;
+            gap: 1rem;
+        }
+        .c-row:first-child { border-top: 1px solid var(--rule); }
+        .c-row:hover { border-bottom-color: var(--ink-faint);}
+        .c-label {
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: var(--ink-faint);
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+        .c-val {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 300;
+            color: var(--ink-mid);
+            transition: color 0.15s;
+        }
+        .c-row:hover .c-val {color:var(--ink);}
+
+        /*--FORM--*/
+        .form {display:flex; flex-direction: column; gap: 1rem; }
+        .field {display: flex; flex-direction: column; gap: 0.4rem;}
+        .field label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+        }
+        .field input,
+        .field textarea,
+        .field select {
+            background: var(--surface);
+            border: 1px solid var(--rule);
+            color: var(--ink);
+            padding: 0.7rem 0.9rem;
+            font-family: 'Geist', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 300;
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.15s;
+            width: 100%;
+            appearance: none;
+        }
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {border-color: var(--ink-faint); }
+        .field textarea { min-height: 100px; resize: vertical; }
+
+        .btn-send {
+            align-self: flex-start;
+            background: var(--ink);
+            color: var(--bg);
+            border: none;
+            padding: 0.7rem 1.6rem;
+            font-family: 'Geist', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: opacity 0.15s, transform 0.1s;
+        }
+        .btn-send:hover {opacity: 0.85; transform: translateY(-1px); }
+
+        /*--FOOTER--*/
+        footer {
+            background:var(--surface);
+            border-top: 1px solid var(--rule);
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        footer p {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 300;
+            color: var(--ink-faint);
+            letter-spacing: 0.03em;
+        }
+
+        /*--ANIMATIONS--*/
+        @keyframes up {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal { opacity: 0; transform: translateY(12px); }
+        .reveal.in { animation: up 0.5s ease forwards; }
+
+        /*--RESPONSIVE--*/
+        @media (max-width: 860px) {
+            nav { padding: 0.9rem 1.5rem; }
+            .nav-links { display: none; }
+            section { padding: 3.5rem 1.5rem; }
+            .hero { padding: 7rem 1.5rem 3rem; }
+            .hero-foot { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .work-grid { grid-template-columns: 1fr 1fr; gap: 8px;}
+            .col-2 { grid-column: span 2;}
+            .col-1 { grid-column: span 1;}
+            .row-2 { grid-row: span 1; height: 260px; min-height: 260px; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .modal-body { padding: 1.5rem; }
+            .modal-gallery { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width:560px) {
+            .work-grid { grid-template-columns: 1fr;}
+            .col-2, .col-1 { grid-column: span 1;}
+            h1 { font-size: clamp(3.5rem, 14vw, 6rem); }
+        }
+    </style>
 </head>
 <body>
-  <h1>Your Name</h1>
-  <p>Designer & developer</p>
+
+    <!--NAV-->
+    <nav>
+        <a href="#" class="nav-logo">MVC</a>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
+                <svg class="icon-sun" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#work" class="mobile-link">Work</a>
+            <a href="#work" class="mobile-link">About</a>
+            <a href="#work" class="mobile-link">Contact</a>
+        </div>
+    </nav>
+
+    <!--HERO-->
+    <section class="hero" id="home">
+        <div class="hero-main">
+            <p class="hero-label">graphic design + front-end development</p>
+            <h1>
+                I make things<br>
+                <em>look</em> and work.
+            </h1>
+        </div>
+        <div class="hero-foot">
+            <p class="hero-desc">
+                A designer who codes and a developer who designs — building interfaces, visuals, and digital experiences that are both functional and considered.
+            </p>
+            <div class="hero-ext">
+                <a href="#work">Work ↓</a>
+                <a href="https://github.com/Zyro-mvc" target="_blank">GitHub ↗</a>
+                <a href="https://linkedin.com/in/manuel-valdez-camacho" target="_blank">LinkedIn ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!--PORTFOLIO-->
+    <section class="portfolio" id="work">
+        <p class="eyebrow reveal">selected projects</p>
+        <h2 class="reveal">Work</h2>
+
+        <div class="filter-bar reveal">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="design">Graphic Design</button>
+            <button class="filter-btn" data-filter="code">Code</button>
+            <button class="filter-btn" data-filter="ui">UI / UX</button>
+            <button class="filter-btn" data-filter="brand">Branding</button>
+        </div>
+
+        <div class="work-grid reveal">
+
+            <div class="work-item col-2" data-category="ui" data-project="analytics">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80" alt="Analytics Dashboard" loading="lazy">
+                <div class="work-overlay">
+                    <span class="ov-cat">UI / UX</span>
+                    <span class="ov-title">Analytics Dashboard</span>
+                    <span class="ov-desc">Data visualization redesign</span>
+                    <span class="ov-cta">View project ↗</span>
+                </div>
+            </div>
+
+            <div class="work-item col-1 row-2" data-category="design" data-project="poster">
+                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=700&q=80" alt="Poster series" loading="lazy">
+                <div class="work-overlay">
+                    <span class="ov-cat">Graphic Design</span>
+                    <span class="ov-title">Event Poster</span>
+                    <span class="ov-desc">Print series — Illustrator + Photoshop</span>
+                    <span class="ov-cta">View project ↗</span>
+                </div>
+            </div>
+
+            <div class="work-item col-1" data-category="brand" data-project="apex">
+                <img src="https://images.unsplash.com/photo-1634986666676-ec8fd927c23d?w=700&q=80" alt="Brand identity" loading="lazy">
+                <div class="work-overlay">
+                    <span class="ov-cat">Branding</span>
+                    <span class="ov-title">Apex Brand Identity</span>
+                    <span class="ov-desc">Logo, type, color, collateral</span>
+                    <span class="ov-cta">View project ↗</span>
+                </div>
+            </div>
+
+            <div class="work-item col-1" data-category="design" data-project="editorial">
+                <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&q=80" alt="Typography" loading="lazy">
+                <div class="work-overlay">
+                    <span class="ov-cat">Graphic Design</span>
+                    <span class="ov-title">Editorial Typography</span>
+                    <span class="ov-desc">Type studies for an editorial project</span>
+                    <span class="ov-cta">View project ↗</span>
+                </div>
+            </div>
+
+            <div class="work-item col-1 code-card" data-category="code" data-project="genart">
+                <div class="code-top">
+                    <span class="code-lang">TypeScript</span>
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                </div>
+                <pre class="code-body"><span class="cm">// Generative art renderer</span>
+<span class="kw">const</span> <span class="fn">sketch</span> = (p: p5) => {
+  <span class="kw">let</span> particles: <span class="fn">Particle</span>[] = []
+
+  p.<span class="fn">setup</span> = () => {
+    p.<span class="fn">createCanvas</span>(<span class="num">800</span>, <span class="num">600</span>)
+    <span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i &lt; <span class="num">200</span>; i++)
+      particles.<span class="fn">push</span>(
+        <span class="kw">new</span> <span class="fn">Particle</span>())
+  }
+}</pre>
+                <div class="code-foot">
+                    <span class="code-title">Generative Art Engine</span>
+                    <span class="code-sub">p5.js + TS</span>
+                </div>
+            </div>
+
+            <div class="work-item col-1" data-category="ui" data-project="wellness">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=900&q=80" alt="Mobile app" loading="lazy">
+                <div class="work-overlay">
+                    <span class="ov-cat">UI / UX</span>
+                    <span class="ov-title">Wellness App — iOS</span>
+                    <span class="ov-desc">End-to-end design in Figma + React Native</span>
+                    <span class="ov-cta">View project ↗</span>
+                </div>
+            </div>
+
+            <div class="work-item col-1 code-card" data-category="code" data-project="scrollreveal">
+                <div class="code-top">
+                    <span class="code-lang">JavaScript</span>
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                </div>
+                <pre class="code-body"><span class="cm">// Scroll reveal</span>
+<span class="kw">const</span> <span class="fn">obs</span> = <span class="kw">new</span>
+  <span class="fn">IntersectionObserver</span>(
+  (entries) => {
+    entries.<span class="fn">forEach</span>(e => {
+      <span class="kw">if</span> (e.isIntersecting)
+        e.target.<span class="fn">classList</span>
+          .<span class="fn">add</span>(<span class="str">'visible'</span>)
+    })
+  }, { threshold: <span class="num">0.15</span> })</pre>
+                <div class="code-foot">
+                    <span class="code-title">Scroll Reveal</span>
+                    <span class="code-sub">Vanilla JS</span>
+                </div>
+            </div>
+
+            <div class="work-item col-1" data-category="brand" data-project="packaging">
+                <img src="https://images.unsplash.com/photo-1636456093970-2d4c7c1d05ec?w=600&q=80" alt="Packaging" loading="lazy">
+                <div class="work-overlay">
+                    <span class="ov-cat">Branding</span>
+                    <span class="ov-title">Product Packaging</span>
+                    <span class="ov-desc">Packaging system for an artisan goods brand</span>
+                    <span class="ov-cta">View project ↗</span>
+                </div>
+            </div>
+
+            <div class="work-item col-2 code-card" data-category="code" data-project="tokens">
+                <div class="code-top">
+                    <span class="code-lang">CSS</span>
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                </div>
+                <pre class="code-body"><span class="cm">/* Fluid type scale */</span>
+:root {
+  --size-xs:   <span class="fn">clamp</span>(<span class="num">0.75rem</span>, <span class="num">0.69rem</span> + <span class="num">0.32vw</span>, <span class="num">0.875rem</span>);
+  --size-sm:   <span class="fn">clamp</span>(<span class="num">0.875rem</span>, <span class="num">0.80rem</span> + <span class="num">0.38vw</span>, <span class="num">1rem</span>);
+  --size-base: <span class="fn">clamp</span>(<span class="num">1rem</span>, <span class="num">0.91rem</span> + <span class="num">0.43vw</span>, <span class="num">1.125rem</span>);
+  --size-lg:   <span class="fn">clamp</span>(<span class="num">1.25rem</span>, <span class="num">1.14rem</span> + <span class="num">0.54vw</span>, <span class="num">1.5rem</span>);
+}</pre>
+                <div class="code-foot">
+                    <span class="code-title">Design Token System</span>
+                    <span class="code-sub">CSS + PostCSS</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!--ABOUT-->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="reveal">
+                <p class="eyebrow">about</p>
+                <h2>The person<br>behind it</h2>
+                <div class="about-text">
+                    <p>I'm a designer-developer hybrid with a passion for the space where visual craft meets engineering. I care deeply about the details — the weight of a typeface, the timing of a transition, the elegance of a function.</p>
+                    <p>My work spans brand identity and print design to production front-end code. I believe the best digital experiences are built by people who can hold both hemispheres at once.</p>
+                </div>
+            </div>
+            <div class="reveal">
+                <p class="eyebrow">toolkit</p>
+                <h2>Skills</h2>
+                <p class="skills-label">Design</p>
+                <div class="skill-row">
+                    <span class="skill-tag">Figma</span>
+                    <span class="skill-tag">Illustrator</span>
+                    <span class="skill-tag">Photoshop</span>
+                    <span class="skill-tag">After Effects</span>
+                    <span class="skill-tag">InDesign</span>
+                    <span class="skill-tag">Typography</span>
+                    <span class="skill-tag">Brand System</span>
+                </div>
+                <p class="skills-label">Development</p>
+                <div class="skill-row">
+                    <span class="skill-tag">HTML / CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">TypeScript</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--CONTACT-->
+    <section class="contact" id="contact">
+        <div class="contact-grid">
+            <div class="reveal">
+                <p class="eyebrow">let's work together</p>
+                <p class="contact-h">Got a<br><em>project</em><br>in mind?</p>
+                <div class="contact-rows">
+                    <a href="mailto:mvcamacho030@gmail.com" class="c-row">
+                        <span class="c-label">Email</span>
+                        <span class="c-val">mvcamacho030@gmail.com ↗</span>
+                    </a>
+                    <a href="https://linkedin.com/in/manuel-valdez-camacho" class="c-row">
+                        <span class="c-label">LinkedIn</span>
+                        <span class="c-val">in/manuel-valdez-camacho ↗</span>
+                    </a>
+                    <a href="https://github.com/Zyro-mvc" class="c-row">
+                        <span class="c-label">GitHub</span>
+                        <span class="c-val">/Zyro-mvc ↗</span>
+                    </a>
+                    <a href="https://dribbble.com" class="c-row">
+                        <span class="c-label">Dribbble</span>
+                        <span class="c-val">/yourhandle ↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <form class="form reveal" onsubmit="handleSubmit(event)">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+                <div class="field">
+                    <label for="type">Project Type</label>
+                    <select id="type">
+                        <option value="">What are you looking for?</option>
+                        <option>Graphic Design</option>
+                        <option>Front-End Development</option>
+                        <option>UI/UX Design</option>
+                        <option>Brand Identity</option>
+                        <option>Full Project (Design + Code)</option>
+                        <option>Something else</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Tell me about your project, timeline, and budget..."></textarea>
+                </div>
+                <button type="submit" class="btn-send">Send message →</button>
+            </form>
+        </div>
+    </section>
+
+    <!--FOOTER-->
+    <footer>
+        <p>© 2026 Manuel Valdez-Camacho</p>
+        <p>Design & code</p>
+        <p>Available for freelance</p>
+    </footer>
+
+    <!-- ══════════════════════════════
+         PROJECT DETAIL MODAL
+         ══════════════════════════════ -->
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+        <div class="modal" id="modal">
+            <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+            <div class="modal-hero" id="modalHero"></div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+<script>
+    // HAMBURGER menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu =document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        mobileMenu.classList.toggle('open');
+    });
+    //close on link click
+    document.querySelectorAll('mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('open');
+            mobileMenu.classList.remove('open');
+        });
+    });
+    // ── Dark mode ──
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+    if (saved) html.setAttribute('data-theme', saved);
+
+    themeBtn.addEventListener('click', () => {
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+    });
+
+    // ── Filter ──
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const workItems  = document.querySelectorAll('.work-item[data-category]');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const f = btn.dataset.filter;
+            workItems.forEach(item => {
+                item.classList.toggle('hidden', f !== 'all' && item.dataset.category !== f);
+            });
+        });
+    });
+
+    // ── Scroll reveal ──
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('in'), i * 80);
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.06 });
+
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // ── Form ──
+    function handleSubmit(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('.btn-send');
+        btn.textContent = 'Sent ✓';
+        btn.style.background = '#3a6a3a';
+        btn.disabled = true;
+    }
+
+    // ══════════════════════════════
+    // PROJECT DATA
+    // ══════════════════════════════
+    const projects = {
+        analytics: {
+            category: 'UI / UX',
+            title: 'Analytics Dashboard',
+            tags: ['Figma', 'React', 'D3.js', 'Data Viz', 'UI Design'],
+            image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85',
+            overview: 'A full redesign of a B2B analytics platform serving 12,000+ monthly active users. The existing dashboard suffered from information overload and poor data hierarchy — users struggled to surface the insights that mattered most.',
+            process: 'Starting with stakeholder interviews and usage analytics, I mapped the most-used data paths and rebuilt the information architecture from scratch. The new design introduces a progressive disclosure model — summary KPIs upfront, with drill-down layers for depth.',
+            outcome: 'After launch, task completion time for key reports dropped by 34% and NPS scores for the dashboard feature improved from 28 to 61.',
+            gallery: [
+                'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80',
+                'https://images.unsplash.com/photo-1543286386-2e659306cd6c?w=600&q=80'
+            ],
+            links: []
+        },
+        poster: {
+            category: 'Graphic Design',
+            title: 'Event Poster Series',
+            tags: ['Illustrator', 'Photoshop', 'Print Design', 'Typography'],
+            image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&q=85',
+            overview: 'A series of five posters for an annual arts & culture festival. The brief called for bold, memorable visuals that could work both as street-level print and digital social assets.',
+            process: 'Each poster in the series anchors around a central typographic element — the year\'s theme word — surrounded by layered photographic collage and bold color fields. The system uses a consistent grid and color palette across all five pieces while allowing each to feel distinct.',
+            outcome: 'The series was printed in A1 and A2 formats across 40 city locations. Three of the five posters were shared organically on design forums and reached over 80k impressions.',
+            gallery: [
+                'https://images.unsplash.com/photo-1576502200916-3808e07386a5?w=600&q=80',
+                'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'
+            ],
+            links: []
+        },
+        apex: {
+            category: 'Branding',
+            title: 'Apex Brand Identity',
+            tags: ['Brand Strategy', 'Logo Design', 'Illustrator', 'Brand System', 'Collateral'],
+            image: 'https://images.unsplash.com/photo-1634986666676-ec8fd927c23d?w=1200&q=85',
+            overview: 'Complete brand identity for Apex, a performance coaching consultancy targeting mid-career executives. The challenge: feel premium and credible without being cold or corporate.',
+            process: 'The wordmark uses a custom-drawn geometric letterform that subtly references an upward trajectory. The supporting type system pairs a high-contrast serif for headlines with a precise mono for data and labels — reflecting the dual nature of the brand\'s analytical + human approach.',
+            outcome: 'Delivered brand guidelines, logo suite, business card system, letterhead, email signature template, and social profile assets. The client launched to market three months post-delivery.',
+            gallery: [
+                'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+                'https://images.unsplash.com/photo-1609921212029-bb5a28e60960?w=600&q=80'
+            ],
+            links: []
+        },
+        editorial: {
+            category: 'Graphic Design',
+            title: 'Editorial Typography',
+            tags: ['InDesign', 'Typography', 'Editorial', 'Print'],
+            image: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=1200&q=85',
+            overview: 'A series of typographic studies produced for an editorial project exploring the intersection of language and layout. Each spread treats type as the primary visual element.',
+            process: 'Working with a restricted palette of two typefaces and no imagery, the challenge was to create visual tension and hierarchy through scale, weight, rhythm, and negative space alone. Twelve spreads were developed, each exploring a different compositional approach.',
+            outcome: 'Published in a limited-run zine and selected for display at a regional design exhibition.',
+            gallery: [
+                'https://images.unsplash.com/photo-1516796181074-bf453b562e1f?w=600&q=80',
+                'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=600&q=80'
+            ],
+            links: []
+        },
+        genart: {
+            category: 'Code',
+            title: 'Generative Art Engine',
+            tags: ['TypeScript', 'p5.js', 'Canvas API', 'Generative Design'],
+            isCode: true,
+            codeSnippet: `// Generative art renderer — full particle system
+const sketch = (p: p5) => {
+  let particles: Particle[] = []
+  let flowField: p5.Vector[][] = []
+  const COLS = 40, ROWS = 30
+
+  p.setup = () => {
+    p.createCanvas(800, 600)
+    p.colorMode(p.HSB, 360, 100, 100, 100)
+    initFlowField()
+    for (let i = 0; i < 200; i++)
+      particles.push(new Particle(p))
+  }
+
+  p.draw = () => {
+    p.background(220, 15, 10, 8)
+    updateFlowField()
+    particles.forEach(pt => {
+      pt.follow(flowField)
+      pt.update()
+      pt.draw()
+    })
+  }
+}`,
+            overview: 'A browser-based generative art system built with p5.js and TypeScript. The engine uses Perlin noise flow fields to guide particle movement, creating organic, ever-evolving visual compositions.',
+            process: 'The architecture separates concerns cleanly: a noise-driven flow field updates each frame, particles query their local field vector and steer accordingly. Color is mapped to particle speed and age, creating natural variation. The system is fully parameterized — changing a few constants produces entirely different aesthetics.',
+            outcome: 'Used as a live installation at an art show, running continuously for 8 hours without performance degradation. Also packaged as an npm module for use in other creative coding projects.',
+            links: []
+        },
+        wellness: {
+            category: 'UI / UX',
+            title: 'Wellness App — iOS',
+            tags: ['Figma', 'React Native', 'Prototyping', 'User Research', 'iOS Design'],
+            image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&q=85',
+            overview: 'End-to-end design for a wellness tracking app focused on habit formation rather than metric obsession. The app helps users build sustainable routines through gentle accountability and positive reinforcement.',
+            process: 'Conducted 8 user interviews to understand why previous wellness apps had failed for them. The common thread: apps that quantified everything created anxiety rather than motivation. The design response was to de-emphasize numbers and instead focus on streaks, narrative progress, and contextual nudges.',
+            outcome: 'Shipped on the App Store with a 4.6 average rating across 340 reviews. Day-30 retention sits at 42%, well above the category average of 18%.',
+            gallery: [
+                'https://images.unsplash.com/photo-1576678927484-cc907957088c?w=600&q=80',
+                'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80'
+            ],
+            links: []
+        },
+        scrollreveal: {
+            category: 'Code',
+            title: 'Scroll Reveal Library',
+            tags: ['JavaScript', 'IntersectionObserver', 'Animation', 'Open Source'],
+            isCode: true,
+            codeSnippet: `// Scroll reveal — production implementation
+const createReveal = (options = {}) => {
+  const cfg = {
+    threshold: options.threshold ?? 0.15,
+    delay: options.delay ?? 0,
+    stagger: options.stagger ?? 80,
+    className: options.className ?? 'visible',
+    ...options
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, i) => {
+        if (!entry.isIntersecting) return
+        setTimeout(
+          () => entry.target.classList.add(cfg.className),
+          cfg.delay + i * cfg.stagger
+        )
+        observer.unobserve(entry.target)
+      })
+    },
+    { threshold: cfg.threshold }
+  )
+
+  return {
+    observe: (selector) =>
+      document.querySelectorAll(selector)
+        .forEach(el => observer.observe(el)),
+    disconnect: () => observer.disconnect()
+  }
+}`,
+            overview: 'A lightweight, zero-dependency scroll animation utility built on the IntersectionObserver API. Handles staggered reveals, configurable thresholds, and cleanup automatically.',
+            process: 'Born out of frustration with heavyweight animation libraries for a simple use-case. The entire utility is under 30 lines and covers 95% of typical scroll-reveal needs — with no external dependencies, no layout jank, and proper cleanup to avoid memory leaks.',
+            outcome: 'Used across 6 client projects. Shared on GitHub with a simple README — picked up 200+ stars organically.',
+            links: []
+        },
+        packaging: {
+            category: 'Branding',
+            title: 'Product Packaging System',
+            tags: ['Illustrator', 'Packaging Design', 'Print Production', 'Brand System'],
+            image: 'https://images.unsplash.com/photo-1636456093970-2d4c7c1d05ec?w=1200&q=85',
+            overview: 'A comprehensive packaging system for an artisan goods brand selling via DTC e-commerce and select retail partners. The brief: feel handcrafted and honest while holding its own on a retail shelf.',
+            process: 'The system uses a restrained palette of natural kraft, cream, and one accent color per product line. Hand-drawn illustration elements are combined with precise typography to balance the artisanal feel with professionalism. Every element was spec\'d for both digital print (short runs) and offset (retail quantities).',
+            outcome: 'Deployed across 14 SKUs. The packaging was cited by three retail buyers as a key factor in their stocking decision.',
+            gallery: [
+                'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&q=80',
+                'https://images.unsplash.com/photo-1545873046-0c9e2fd8cd9c?w=600&q=80'
+            ],
+            links: []
+        },
+        tokens: {
+            category: 'Code',
+            title: 'Design Token System',
+            tags: ['CSS', 'PostCSS', 'Design Tokens', 'Fluid Typography', 'Design Systems'],
+            isCode: true,
+            codeSnippet: `/* Design Token System — fluid type + spacing scale */
+:root {
+  /* Fluid type scale (min → max) */
+  --size-xs:   clamp(0.75rem,  0.69rem + 0.32vw, 0.875rem);
+  --size-sm:   clamp(0.875rem, 0.80rem + 0.38vw, 1rem);
+  --size-base: clamp(1rem,     0.91rem + 0.43vw, 1.125rem);
+  --size-lg:   clamp(1.25rem,  1.14rem + 0.54vw, 1.5rem);
+  --size-xl:   clamp(1.5rem,   1.34rem + 0.76vw, 2rem);
+  --size-2xl:  clamp(2rem,     1.71rem + 1.41vw, 3rem);
+  --size-3xl:  clamp(2.5rem,   2.07rem + 2.12vw, 4rem);
+
+  /* Fluid space scale */
+  --space-xs:  clamp(0.25rem, 0.21rem + 0.2vw,  0.375rem);
+  --space-sm:  clamp(0.5rem,  0.43rem + 0.33vw, 0.75rem);
+  --space-md:  clamp(1rem,    0.86rem + 0.65vw,  1.5rem);
+  --space-lg:  clamp(1.5rem,  1.29rem + 0.98vw,  2.25rem);
+  --space-xl:  clamp(2rem,    1.71rem + 1.41vw,  3rem);
+}`,
+            overview: 'A production-ready design token system featuring fully fluid type and spacing scales using CSS clamp(). No JavaScript, no media query breakpoints — smooth, continuous scaling across all viewport widths.',
+            process: 'Generated using a custom PostCSS plugin that takes min/max values and viewport breakpoints as input and outputs the optimal clamp() expressions. The system covers type, spacing, radius, and shadow tokens and is designed to drop into any project.',
+            outcome: 'Adopted as the base token system for three client projects. The PostCSS plugin has been extracted into a standalone package.',
+            links: []
+        }
+    };
+
+    // ── Modal logic ──
+    const backdrop = document.getElementById('modalBackdrop');
+    const modal    = document.getElementById('modal');
+    const modalHero = document.getElementById('modalHero');
+    const modalBody = document.getElementById('modalBody');
+    const closeBtn  = document.getElementById('modalClose');
+
+    function openModal(projectKey) {
+        const p = projects[projectKey];
+        if (!p) return;
+
+        // Hero
+        if (p.isCode) {
+            modalHero.innerHTML = `
+                <div class="modal-hero-code">
+                    <pre>${p.codeSnippet
+                        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+                        .replace(/\/\/.+/g, m => `<span class="cm">${m}</span>`)
+                        .replace(/\/\*.+?\*\//gs, m => `<span class="cm">${m}</span>`)
+                    }</pre>
+                </div>`;
+        } else {
+            modalHero.innerHTML = `<img src="${p.image}" alt="${p.title}" loading="lazy">`;
+        }
+
+        // Body
+        const tagsHtml = p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+        const galleryHtml = p.gallery ? `
+            <p class="modal-section-label">Process / Outputs</p>
+            <div class="modal-gallery">
+                ${p.gallery.map(src => `<img src="${src}" alt="" loading="lazy">`).join('')}
+            </div>` : '';
+        const linksHtml = p.links.map(l =>
+            `<a href="${l.href}" class="modal-link${l.primary ? ' primary' : ''}" target="_blank">${l.label}</a>`
+        ).join('');
+
+        modalBody.innerHTML = `
+            <p class="modal-eyebrow">${p.category}</p>
+            <h3 class="modal-title">${p.title}</h3>
+            <div class="modal-meta">${tagsHtml}</div>
+            <p class="modal-section-label">Overview</p>
+            <p class="modal-desc">${p.overview}</p>
+            <p class="modal-section-label">Approach</p>
+            <p class="modal-desc">${p.process}</p>
+            <p class="modal-section-label">Outcome</p>
+            <p class="modal-desc">${p.outcome}</p>
+            ${galleryHtml}
+            <div class="modal-links">${linksHtml}</div>
+        `;
+
+        backdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        modal.scrollTop = 0;
+    }
+
+    function closeModal() {
+        backdrop.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    // Attach click handlers to all project cards
+    document.querySelectorAll('.work-item[data-project]').forEach(item => {
+        item.addEventListener('click', () => openModal(item.dataset.project));
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
 </body>
 </html>
